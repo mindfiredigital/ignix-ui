@@ -211,7 +211,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     ) => {
         const [imageError, setImageError] = useState(false);
         const [imageLoading, setImageLoading] = useState(!!src);
-        const fallbackTimerRef = useRef<NodeJS.Timeout | null>(null);
+        const fallbackTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
         useEffect(() => {
             if (!src) {
@@ -243,7 +243,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
             if (!letters) return '';
             const words = letters.trim().split(/\s+/);
             if (words.length >= 2) {
-                return `${words[0][0]}${words[1][0]}`.toUpperCase();
+                return `${words[0]?.[0] ?? ""}${words[1]?.[0] ?? ""}`.toUpperCase();
             }
             return letters.slice(0, 2).toUpperCase();
         };

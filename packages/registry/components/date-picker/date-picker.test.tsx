@@ -365,6 +365,25 @@ describe('DatePicker', () => {
             });
         });
 
+        it.each([
+            ['MMM DD, YYYY', 'Jan 20, 2024'],
+            ['DD MMM YYYY', '20 Jan 2024'],
+        ])('parses month-name format %s', async (format, text) => {
+            const user = userEvent.setup();
+            const onChange = vi.fn();
+
+            render(<DatePicker format={format as 'MMM DD, YYYY' | 'DD MMM YYYY'} onChange={onChange} />);
+
+            await user.type(screen.getByPlaceholderText('Select date'), text);
+
+            await waitFor(() => {
+                const date = onChange.mock.calls.at(-1)?.[0] as Date;
+                expect(date.getFullYear()).toBe(2024);
+                expect(date.getMonth()).toBe(0);
+                expect(date.getDate()).toBe(20);
+            });
+        });
+
         it('uses custom day names', async () => {
             const user = userEvent.setup();
             const customDayNames = ['Di', 'Lu', 'Ma', 'Me', 'Je', 'Ve', 'Sa'];

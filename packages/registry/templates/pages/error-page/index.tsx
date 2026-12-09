@@ -546,10 +546,10 @@ const parseIconItem = (
     const [IconComponent, colorClass] = item;
     return {
       Icon: IconComponent,
-      color: typeof colorClass === "string" && colorClass.startsWith("text-") ? colorClass : DEFAULT_ICON_COLORS[index],
+      color: typeof colorClass === "string" && colorClass.startsWith("text-") ? colorClass : DEFAULT_ICON_COLORS[index] ?? "",
     };
   }
-  return { Icon: item, color: DEFAULT_ICON_COLORS[index] };
+  return { Icon: item, color: DEFAULT_ICON_COLORS[index] ?? "" };
 };
 
 export const ErrorPageIcons: React.FC<ErrorPageIconsProps> = React.memo(({
