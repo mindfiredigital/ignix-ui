@@ -1028,7 +1028,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
 }) => {
   // clone slides for seamless looping
   const extendedSlides = React.useMemo(
-    () => [slides[slides.length - 1], ...slides, slides[0]],
+    () => [slides[slides.length - 1], ...slides, slides[0]] as typeof slides,
     [slides]
   );
 
@@ -1037,7 +1037,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   const [isTransitioning, setIsTransitioning] = React.useState<boolean>(false);
   const [enableTransition, setEnableTransition] = React.useState<boolean>(true);
 
-  const intervalRef = React.useRef<NodeJS.Timeout | null>(null);
+  const intervalRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const carouselRef = React.useRef<HTMLDivElement>(null);
 
   const effectiveInterval = Math.max(1000, Math.min(5000, rotationInterval));

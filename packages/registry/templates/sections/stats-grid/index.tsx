@@ -335,7 +335,7 @@ function useCountUp({
 
         let startTime: number;
         let animationFrame: number;
-        let timeoutId: NodeJS.Timeout;
+        let timeoutId: ReturnType<typeof setTimeout>;
 
         const startAnimation = () => {
             startTime = performance.now();

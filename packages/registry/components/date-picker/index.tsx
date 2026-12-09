@@ -537,22 +537,22 @@ const parseDate = (str: string, format: DateFormat): Date | null => {
                 case 'MMM DD, YYYY': {
                     const parts = cleaned.split(/[\s,]+/);
                     if (parts.length < 3) return null;
-                    const mIndex = MONTH_NAMES.findIndex(m => m.toLowerCase().startsWith(parts[0].toLowerCase()));
+                    const mIndex = MONTH_NAMES.findIndex(m => m.toLowerCase().startsWith((parts[0] ?? "").toLowerCase()));
                     if (mIndex === -1) return null;
                     month = mIndex + 1;
-                    day = parseInt(parts[1]);
-                    year = parseInt(parts[2]);
+                    day = parseInt(parts[1] ?? "");
+                    year = parseInt(parts[2] ?? "");
                     yearStr = parts[2] || '';
                     break;
                 }
                 case 'DD MMM YYYY': {
                     const parts2 = cleaned.split(/[\s,]+/);
                     if (parts2.length < 3) return null;
-                    const mIndex2 = MONTH_NAMES.findIndex(m => m.toLowerCase().startsWith(parts2[1].toLowerCase()));
+                    const mIndex2 = MONTH_NAMES.findIndex(m => m.toLowerCase().startsWith((parts2[1] ?? "").toLowerCase()));
                     if (mIndex2 === -1) return null;
-                    day = parseInt(parts2[0]);
+                    day = parseInt(parts2[0] ?? "");
                     month = mIndex2 + 1;
-                    year = parseInt(parts2[2]);
+                    year = parseInt(parts2[2] ?? "");
                     yearStr = parts2[2] || '';
                     break;
                 }
@@ -711,7 +711,7 @@ const getPopupPositionClasses = (position: string): string => {
         'left': 'right-full top-0 mr-2',
         'right': 'left-full top-0 ml-2',
     };
-    return positions[position] || positions['bottom-left'];
+    return positions[position] || positions['bottom-left'] || '';
 };
 
 // ========== VARIANTS ==========
@@ -986,7 +986,7 @@ const CalendarView: React.FC<CalendarViewProps> = ({
 
     const getDayName = (index: number): string => {
         const adjustedIndex = weekStart === 1 ? (index === 6 ? 0 : index + 1) : index;
-        return dayNames[adjustedIndex] || DAY_NAMES[adjustedIndex];
+        return dayNames[adjustedIndex] || DAY_NAMES[adjustedIndex] || '';
     };
 
     return (
